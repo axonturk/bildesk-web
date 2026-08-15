@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BilDesk — Tüketici Hakem Heyeti Bilirkişileri için Dosya Yönetimi</title>
+<meta name="description" content="BilDesk, Tüketici Hakem Heyeti bilirkişileri için masaüstü dosya takip yazılımı ve BilDesk Saha mobil inceleme asistanından oluşan bir yazılım ailesidir.">
+<style>
+:root{
+  --navy:#0d2847; --navy-light:#173a63; --gold:#b8892b; --gold-soft:#e8d5ae;
+  --paper:#f8f6f1; --paper-raised:#ffffff; --ink:#1a2332; --muted:#5c6b7a;
+  --rule:#dcd6c8; --link:#1a3c5e;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#dce8f7; --navy-light:#a9c6e6; --gold:#e0b563; --gold-soft:#3a3120;
+    --paper:#14181f; --paper-raised:#1b212b; --ink:#e7ebf1; --muted:#93a1b3;
+    --rule:#333c4a; --link:#8fbdec;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+.shell{max-width:920px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;color:var(--navy);font-weight:600}
+a{color:var(--link)}
+
+.topbar{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule);padding:12px 0}
+.topbar .shell{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px}
+.brand img{width:28px;height:28px;border-radius:7px}
+.brand b{font-family:Georgia,serif;font-size:17px;color:var(--navy)}
+.topnav{display:flex;gap:14px;font-size:12.5px;flex-wrap:wrap}
+.topnav a{text-decoration:none;color:var(--muted);font-weight:600;white-space:nowrap}
+.topnav a:hover{color:var(--link)}
+
+.hero{padding:48px 0 36px;text-align:center}
+.hero img.banner{max-width:100%;border-radius:12px;box-shadow:0 4px 24px rgba(13,40,71,.15)}
+.hero h1{font-size:clamp(23px,4.5vw,36px);margin:32px 0 12px}
+.hero p.lead{font-size:15.5px;color:var(--muted);max-width:600px;margin:0 auto 26px}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid transparent}
+.btn-primary{background:var(--navy);color:var(--paper)}
+.btn-outline{border-color:var(--navy);color:var(--navy)}
+@media (prefers-color-scheme: dark){.btn-outline{border-color:var(--gold);color:var(--gold)}}
+
+section{padding:40px 0}
+.section-head{text-align:center;margin-bottom:30px}
+.section-head .eyebrow{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
+.section-head h2{font-size:24px;margin:0}
+
+.urun-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.urun-kart{background:var(--paper-raised);border:1px solid var(--rule);border-radius:14px;padding:26px}
+.urun-kart .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);padding:3px 10px;border-radius:5px;margin-bottom:10px}
+.urun-kart h3{font-size:19px;margin:0 0 8px}
+.urun-kart p{font-size:14px;color:var(--muted);margin:0 0 14px}
+.urun-kart ul{margin:0;padding-left:18px;font-size:13.5px}
+.urun-kart li{margin-bottom:7px}
+.urun-kart li::marker{color:var(--gold)}
+
+.ozellik-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.ozellik{padding:4px}
+.ozellik .ikon{font-size:24px;margin-bottom:8px}
+.ozellik h3{font-size:14.5px;margin:0 0 6px}
+.ozellik p{font-size:13px;color:var(--muted);margin:0}
+
+.ekran-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start}
+.ekran-kart{background:var(--paper-raised);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.ekran-kart img{width:100%;display:block;border-bottom:1px solid var(--rule)}
+.ekran-kart .cap{padding:12px 16px;font-size:12.5px;color:var(--muted);font-weight:600}
+
+/* ── Telefon mockup (BilDesk Saha, gercek uygulama CSS'inden birebir) ── */
+.phone-wrap{display:flex;justify-content:center;padding:8px 8px 20px}
+.phone{width:230px;background:#0d2847;border-radius:26px;padding:8px;box-shadow:0 8px 28px rgba(13,40,71,.25)}
+.phone-screen{background:#f0f4f8;border-radius:18px;overflow:hidden;font-family:-apple-system,"Segoe UI",sans-serif}
+.phone-hdr{background:#1a3c5e;color:#fff;padding:12px 13px}
+.phone-hdr .nm{font-size:13px;font-weight:700}
+.phone-hdr .no{font-size:10.5px;opacity:.7;margin-top:1px}
+.phone-body{background:#fff;margin:10px;border-radius:10px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.p-row{display:flex;gap:6px;padding:7px 0;border-bottom:1px solid #f0f4f8;font-size:10.5px}
+.p-row .k{color:#888;min-width:52px}
+.p-row .v{font-weight:600;flex:1}
+.p-chip{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:12px;font-size:9.5px;font-weight:700;border:1px solid}
+.p-chip-tel{background:#e8f5e9;color:#1a6b3a;border-color:#c3e6cb}
+.p-chip-wa{background:#dcf8c6;color:#075e54;border-color:#b6ecb0;margin-left:4px}
+.p-chip-adres{background:#e8f4fd;color:#1a6b9a;border-color:#bee0f7;margin-top:4px}
+.p-btn{background:#27ae60;color:#fff;text-align:center;font-size:10.5px;font-weight:700;border-radius:7px;padding:9px;margin:10px 10px 12px}
+
+.iletisim{background:var(--navy);color:var(--paper);border-radius:16px;padding:36px 24px;text-align:center}
+.iletisim h2{color:var(--paper)}
+.iletisim p{color:#c9d4e2;font-size:14px;max-width:480px;margin:8px auto 22px}
+.iletisim .cta-row .btn-primary{background:var(--gold);color:var(--navy)}
+.iletisim .cta-row .btn-outline{border-color:var(--paper);color:var(--paper)}
+
+footer{padding:30px 0 50px;text-align:center;font-size:12.5px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:underline}
+footer .links{margin-bottom:10px}
+footer .links a{margin:0 8px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="shell">
+    <div class="brand">
+      <img src="assets/icon.png" alt="BilDesk">
+      <b>BilDesk</b>
+    </div>
+    <nav class="topnav">
+      <a href="#urunler">Ürünler</a>
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#iletisim">İletişim</a>
+      <a href="https://axonturk.github.io/bildesk-yasal/">Gizlilik</a>
+    </nav>
+  </div>
+</div>
+
+<div class="shell">
+
+  <section class="hero">
+    <img class="banner" src="assets/banner.png" alt="BilDesk">
+    <h1>Tüketici Hakem Heyeti bilirkişileri için dosya yönetimi</h1>
+    <p class="lead">Masaüstünde dosya takibi, süre uyarıları ve otomatik rapor üretimi — sahada fotoğraflı delil toplama. Tek ekosistem, tek akış.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#iletisim">İletişime Geç</a>
+      <a class="btn btn-outline" href="#urunler">Ürünleri İncele</a>
+    </div>
+  </section>
+
+  <section id="urunler">
+    <div class="section-head">
+      <div class="eyebrow">İki Uygulama, Tek Akış</div>
+      <h2>Masaüstünden sahaya kesintisiz geçiş</h2>
+    </div>
+    <div class="urun-grid">
+      <div class="urun-kart">
+        <span class="tag">Masaüstü</span>
+        <h3>BilDesk</h3>
+        <p>Dosya kaydı, süre takibi ve raporlama işini tek ekrana toplayan Windows uygulaması.</p>
+        <ul>
+          <li>Resmi başvuru PDF'ini seçin, ad/TC/telefon/adres gibi alanlar otomatik dolsun</li>
+          <li>Bildirim tarihinden +15 iş günü rapor süresi otomatik hesaplanır, geciken dosyalar kırmızı uyarır</li>
+          <li>PDF / Word / Excel rapor üretimi — Liste veya Detay formatında, alan seçimli</li>
+          <li>KVKK Redaksiyon — belgelerdeki kişisel verileri gerçekten siler (üstü çizili değil), taranmış belgelerde OCR desteğiyle</li>
+          <li>Ödeme takibi ve otomatik ücret tarifesi</li>
+          <li>Fernet (AES) şifreli yedekleme</li>
+        </ul>
+      </div>
+      <div class="urun-kart">
+        <span class="tag">Mobil</span>
+        <h3>BilDesk Saha</h3>
+        <p>Masaüstünden QR ile aktarılan vaka bilgisiyle sahada adım adım inceleme ve delil toplama.</p>
+        <ul>
+          <li>Adım adım inceleme akışı, koşula göre otomatik açılan flaş</li>
+          <li>Fotoğraf + mikroskop delili, dosya no'ya göre otomatik arşivleme</li>
+          <li>Tüketiciyle tek dokunuşla arama / WhatsApp (hazır mesaj şablonlarıyla)</li>
+          <li>Vaka aktarıldıktan sonra tamamen internetsiz çalışır</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="ozellikler">
+    <div class="section-head">
+      <div class="eyebrow">Özellikler</div>
+      <h2>İnceleme sürecinin tamamını kapsar</h2>
+    </div>
+    <div class="ozellik-grid">
+      <div class="ozellik"><div class="ikon">📄</div><h3>PDF'den Otomatik Doldurma</h3><p>Resmi başvuru belgesini seçin, form alanları kendiliğinden dolsun.</p></div>
+      <div class="ozellik"><div class="ikon">⏱️</div><h3>Süre Takibi</h3><p>15 iş günü rapor teslim süresi otomatik hesaplanır, yaklaşan dosyalar öne çıkar.</p></div>
+      <div class="ozellik"><div class="ikon">📑</div><h3>Otomatik Rapor</h3><p>PDF, Word ve Excel formatında, alan seçimli ve yazı boyutu ayarlanabilir çıktı.</p></div>
+      <div class="ozellik"><div class="ikon">🔒</div><h3>KVKK Uyumlu</h3><p>Taranan belgelerdeki kişisel verileri gerçekten silen redaksiyon modülü.</p></div>
+      <div class="ozellik"><div class="ikon">📱</div><h3>Mobil Saha</h3><p>BilDesk Saha ile inceleme adımları, fotoğraf ve notlar sahada tek elden yönetilir.</p></div>
+      <div class="ozellik"><div class="ikon">📊</div><h3>İstatistikler</h3><p>Kategori, durum, firma ve heyet bazlı dağılımlar grafik ve tablolarla özetlenir.</p></div>
+      <div class="ozellik"><div class="ikon">💳</div><h3>Ödeme Takibi</h3><p>Dosya başına ödendi/ödenmedi durumu, tutar ve otomatik ücret tarifesi.</p></div>
+      <div class="ozellik"><div class="ikon">💾</div><h3>Şifreli Yedekleme</h3><p>Tüm dosya verisi Fernet (AES) ile şifrelenir, tek tıkla yedek alınır.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Ekran Görüntüleri</div>
+      <h2>Gerçek arayüzden kesitler</h2>
+    </div>
+    <div class="ekran-grid">
+      <div class="ekran-kart">
+        <img src="assets/kayit-formu.png" alt="Kayıt formu">
+        <div class="cap">Kayıt formu — "PDF'den Doldur" ile resmi başvuru belgesinden otomatik alan doldurma</div>
+      </div>
+      <div class="ekran-kart">
+        <img src="assets/istatistikler.png" alt="İstatistik ekranı">
+        <div class="cap">Kategori ve durum dağılımını anlık gösteren istatistik paneli</div>
+      </div>
+      <div class="ekran-kart">
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-hdr"><div class="nm">Veli Ali</div><div class="no">ÖRNEK-001</div></div>
+              <div class="phone-body">
+                <div class="p-row"><div class="k">Dosya No</div><div class="v">ÖRNEK-001</div></div>
+                <div class="p-row"><div class="k">Telefon</div><div class="v"><span class="p-chip p-chip-tel">📞 0510 123 45 01</span><span class="p-chip p-chip-wa">💬 WA</span></div></div>
+                <div class="p-row"><div class="k">Adres</div><div class="v">İskenderun Sahil, Atatürk Büstü Önü<br><span class="p-chip p-chip-adres">🗺️ Konumu Aç</span></div></div>
+                <div class="p-row"><div class="k">Ürün</div><div class="v">Buzdolabı</div></div>
+              </div>
+              <div class="p-btn">✓ Onayla — İncelemeye Başla</div>
+            </div>
+          </div>
+        </div>
+        <div class="cap">BilDesk Saha — vaka bilgisi ekranı (telefon/WhatsApp/konum tek dokunuş)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim">
+    <div class="iletisim">
+      <h2>Sorularınız mı var?</h2>
+      <p>BilDesk hakkında bilgi almak veya demo talep etmek için bize ulaşın.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:fatihcakmak@gmail.com">E-posta Gönder</a>
+        <a class="btn btn-outline" href="https://wa.me/905065168500">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="links">
+    <a href="https://axonturk.github.io/bildesk-yasal/">Gizlilik Politikası</a>
+    <a href="https://axonturk.github.io/bildesk-yasal/sozlesme.html">Kullanım Sözleşmesi</a>
+  </div>
+  © 2026 Fatih Akman ÇAKMAK · Tüm hakları saklıdır.
+</footer>
+
+</body>
+</html>
