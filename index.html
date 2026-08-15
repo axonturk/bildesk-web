@@ -130,6 +130,36 @@ footer{padding:30px 0 50px;text-align:center;font-size:12.5px;color:var(--muted)
 footer a{color:var(--muted);text-decoration:underline}
 footer .links{margin-bottom:10px}
 footer .links a{margin:0 8px}
+
+/* ── Beliren bolumler (scroll reveal) ── */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.ozellik-grid .reveal:nth-child(2),.phone-row .reveal:nth-child(2){transition-delay:.08s}
+.ozellik-grid .reveal:nth-child(3),.phone-row .reveal:nth-child(3){transition-delay:.16s}
+.ozellik-grid .reveal:nth-child(4),.phone-row .reveal:nth-child(4){transition-delay:.24s}
+.ozellik-grid .reveal:nth-child(5){transition-delay:.32s}
+.ozellik-grid .reveal:nth-child(6){transition-delay:.4s}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* ── Hover efektleri ── */
+.urun-kart{transition:transform .25s ease,box-shadow .25s ease}
+.urun-kart:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(13,40,71,.12)}
+.ozellik{transition:transform .2s ease}
+.ozellik:hover{transform:translateY(-3px)}
+.ozellik:hover .ikon{transform:scale(1.15)}
+.ozellik .ikon{display:inline-block;transition:transform .2s ease}
+.phone-item .phone{transition:transform .25s ease,box-shadow .25s ease}
+.phone-item:hover .phone{transform:translateY(-6px) scale(1.02);box-shadow:0 14px 32px rgba(13,40,71,.32)}
+.hero-shot{transition:box-shadow .25s ease}
+.hero-shot:hover{box-shadow:0 8px 28px rgba(13,40,71,.16)}
+.hero-shot img{transition:transform .4s ease}
+.hero-shot:hover img{transform:scale(1.015)}
+.btn{transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,40,71,.18);opacity:.94}
+.qr-step img{transition:transform .25s ease}
+.qr-step:hover img{transform:scale(1.06)}
 </style>
 </head>
 <body>
@@ -163,12 +193,12 @@ footer .links a{margin:0 8px}
 
   <!-- ═══════ MASAÜSTÜ ═══════ -->
   <section id="masaustu">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Masaüstünde</div>
       <h2>BilDesk</h2>
       <p>Dosya kaydı, süre takibi ve raporlama işini tek ekrana toplayan Windows uygulaması.</p>
     </div>
-    <div class="urun-blok">
+    <div class="urun-blok reveal">
       <div>
         <div class="hero-shot">
           <img id="ms-hero" src="assets/istatistikler.png" alt="BilDesk ekran görüntüsü">
@@ -204,7 +234,7 @@ footer .links a{margin:0 8px}
 
   <!-- ═══════ QR AKTARIM ═══════ -->
   <section>
-    <div class="qr-band">
+    <div class="qr-band reveal">
       <div class="section-head" style="margin-bottom:22px">
         <div class="eyebrow">Aktarım</div>
         <h2>Dosyadan sahaya tek QR ile</h2>
@@ -228,29 +258,29 @@ footer .links a{margin:0 8px}
 
   <!-- ═══════ SAHA ═══════ -->
   <section id="saha">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Sahada</div>
       <h2>BilDesk Saha</h2>
       <p>QR ile aktarılan vaka bilgisiyle adım adım inceleme ve fotoğraflı delil toplama.</p>
     </div>
     <div class="phone-row">
 
-      <div class="phone-item">
+      <div class="phone-item reveal">
         <div class="phone"><div class="phone-screen"><img class="phone-shot" src="assets/saha-liste.jpg" alt="Vaka listesi"></div></div>
         <div class="cap">Vaka listesi — QR ile aktarılan dosyalar</div>
       </div>
 
-      <div class="phone-item">
+      <div class="phone-item reveal">
         <div class="phone"><div class="phone-screen"><img class="phone-shot" src="assets/saha-vaka-bilgisi.jpg" alt="Vaka bilgisi"></div></div>
         <div class="cap">Vaka bilgisi — tek dokunuşla ara / WhatsApp / konum</div>
       </div>
 
-      <div class="phone-item">
+      <div class="phone-item reveal">
         <div class="phone"><div class="phone-screen"><img class="phone-shot" src="assets/saha-adim.jpg" alt="Adım adım inceleme"></div></div>
         <div class="cap">Adım adım inceleme — koşula göre otomatik flaş</div>
       </div>
 
-      <div class="phone-item">
+      <div class="phone-item reveal">
         <div class="phone"><div class="phone-screen"><img class="phone-shot" src="assets/saha-tamamlandi.jpg" alt="İnceleme tamamlandı"></div></div>
         <div class="cap">İnceleme tamamlandı — kanıtlar ZIP olarak hazır</div>
       </div>
@@ -259,22 +289,22 @@ footer .links a{margin:0 8px}
   </section>
 
   <section id="ozellikler">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Ayrıca</div>
       <h2>İki uygulamayı birleştiren özellikler</h2>
     </div>
     <div class="ozellik-grid">
-      <div class="ozellik"><div class="ikon">📡</div><h3>Tamamen Offline</h3><p>Vaka aktarıldıktan sonra sahada internet gerekmez.</p></div>
-      <div class="ozellik"><div class="ikon">🔒</div><h3>KVKK Uyumlu</h3><p>Kişisel veriler gerçekten silinir, cihazınızın dışına çıkmaz.</p></div>
-      <div class="ozellik"><div class="ikon">💾</div><h3>Şifreli Yedekleme</h3><p>Fernet (AES) ile şifrelenir, tek tıkla yedek alınır.</p></div>
-      <div class="ozellik"><div class="ikon">🧪</div><h3>Örnek Vakalarla Deneyin</h3><p>Gerçek dosya olmadan tüm akışı örnek verilerle deneyebilirsiniz.</p></div>
-      <div class="ozellik"><div class="ikon">🔑</div><h3>Lisanslı Kullanım</h3><p>Plan bazlı özellik erişimi, cihaz başına aktivasyon.</p></div>
-      <div class="ozellik"><div class="ikon">💬</div><h3>Hazır İletişim Şablonları</h3><p>Tüketiciyle WhatsApp üzerinden hazır metinlerle iletişim.</p></div>
+      <div class="ozellik reveal"><div class="ikon">📡</div><h3>Tamamen Offline</h3><p>Vaka aktarıldıktan sonra sahada internet gerekmez.</p></div>
+      <div class="ozellik reveal"><div class="ikon">🔒</div><h3>KVKK Uyumlu</h3><p>Kişisel veriler gerçekten silinir, cihazınızın dışına çıkmaz.</p></div>
+      <div class="ozellik reveal"><div class="ikon">💾</div><h3>Şifreli Yedekleme</h3><p>Fernet (AES) ile şifrelenir, tek tıkla yedek alınır.</p></div>
+      <div class="ozellik reveal"><div class="ikon">🧪</div><h3>Örnek Vakalarla Deneyin</h3><p>Gerçek dosya olmadan tüm akışı örnek verilerle deneyebilirsiniz.</p></div>
+      <div class="ozellik reveal"><div class="ikon">🔑</div><h3>Lisanslı Kullanım</h3><p>Plan bazlı özellik erişimi, cihaz başına aktivasyon.</p></div>
+      <div class="ozellik reveal"><div class="ikon">💬</div><h3>Hazır İletişim Şablonları</h3><p>Tüketiciyle WhatsApp üzerinden hazır metinlerle iletişim.</p></div>
     </div>
   </section>
 
   <section id="iletisim">
-    <div class="iletisim">
+    <div class="iletisim reveal">
       <h2>Sorularınız mı var?</h2>
       <p>BilDesk hakkında bilgi almak veya demo talep etmek için bize ulaşın.</p>
       <div class="cta-row">
@@ -303,6 +333,16 @@ document.querySelectorAll('.thumb').forEach(t => {
     document.getElementById('ms-cap').textContent = t.dataset.cap;
   });
 });
+
+const _io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      _io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => _io.observe(el));
 </script>
 
 </body>
