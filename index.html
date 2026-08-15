@@ -18,6 +18,9 @@
 <meta name="twitter:title" content="BilDesk — Tüketici Hakem Heyeti Bilirkişileri için Dosya Yönetimi">
 <meta name="twitter:description" content="Masaüstünde dosya takibi, süre uyarısı ve otomatik rapor — QR ile telefona aktarıp sahada internetsiz inceleme.">
 <meta name="twitter:image" content="https://bildesk.com.tr/assets/banner.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#0d2847; --navy-light:#173a63; --gold:#b8892b; --gold-soft:#e8d5ae;
@@ -33,24 +36,49 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
-.shell{max-width:960px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;color:var(--navy);font-weight:600}
+.shell{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Iowan Old Style","Times New Roman",serif;color:var(--navy);font-weight:600}
 a{color:var(--link)}
 
 .topbar{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule);padding:12px 0}
 .topbar .shell{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:9px}
 .brand img{width:28px;height:28px;border-radius:7px}
-.brand b{font-family:Georgia,serif;font-size:17px;color:var(--navy)}
+.brand b{font-family:"Source Serif 4",Georgia,serif;font-size:17px;color:var(--navy)}
 .topnav{display:flex;gap:14px;font-size:12.5px;flex-wrap:wrap}
 .topnav a{text-decoration:none;color:var(--muted);font-weight:600;white-space:nowrap}
 .topnav a:hover{color:var(--link)}
 
-.hero{padding:48px 0 36px;text-align:center}
-.hero img.banner{max-width:100%;border-radius:12px;box-shadow:0 4px 24px rgba(13,40,71,.15)}
-.hero h1{font-size:clamp(22px,4.2vw,34px);margin:32px 0 12px}
-.hero p.lead{font-size:15.5px;color:var(--muted);max-width:600px;margin:0 auto 26px}
-.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero{padding:56px 0 20px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero-text{text-align:left}
+.hero h1{font-size:clamp(28px,4.6vw,48px);margin:0 0 16px;line-height:1.15}
+.hero p.lead{font-size:16px;color:var(--muted);max-width:520px;margin:0 0 24px}
+.cta-row{display:flex;gap:12px;justify-content:flex-start;flex-wrap:wrap}
+.stat-strip{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid var(--rule)}
+.stat-strip .stat{font-size:12px;color:var(--muted);font-weight:600;max-width:120px}
+.stat-strip .stat b{display:block;font-size:14.5px;color:var(--navy);font-family:"Source Serif 4",Georgia,serif;font-weight:700;margin-bottom:2px}
+
+.hero-visual{position:relative;max-width:420px;margin:0 auto}
+.hero-visual .desktop-shot{border:1px solid var(--rule);border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgba(13,40,71,.2);background:var(--paper-raised)}
+.hero-visual .desktop-shot img{width:100%;display:block}
+.hero-visual .phone-overlay-wrap{position:absolute;right:-22px;bottom:-28px;width:110px}
+.hero-visual .phone-overlay{border-radius:16px;overflow:hidden;border:5px solid #0d2847;box-shadow:0 12px 30px rgba(13,40,71,.32);background:#0d2847}
+.hero-visual .phone-overlay img{width:100%;display:block;aspect-ratio:945/2048;object-fit:cover;object-position:top}
+.hero-visual .qr-badge{position:absolute;left:-16px;top:-16px;width:38px;height:38px;background:#fff;border-radius:50%;padding:4px;box-shadow:0 4px 12px rgba(13,40,71,.28);border:2px solid var(--gold);z-index:2}
+.hero-visual .qr-badge img{width:100%;height:100%;display:block}
+
+.guven-serit{text-align:center;font-size:13px;color:var(--muted);padding:6px 20px 0;margin-bottom:4px}
+.guven-serit b{color:var(--navy);font-weight:700}
+
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-text{text-align:center}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+  .cta-row{justify-content:center}
+  .stat-strip{justify-content:center;text-align:left}
+  .hero-visual{margin-top:6px}
+}
 .btn{display:inline-block;padding:12px 24px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid transparent}
 .btn-primary{background:var(--navy);color:var(--paper)}
 .btn-outline{border-color:var(--navy);color:var(--navy)}
@@ -182,21 +210,39 @@ footer .links a{margin:0 8px}
 <div class="shell">
 
   <section class="hero">
-    <img class="banner" src="assets/banner.png" alt="BilDesk">
-    <h1>Masaüstünde yönet, QR ile aktar, sahada tamamla</h1>
-    <p class="lead">Tüketici Hakem Heyeti bilirkişileri için dosya takibi, süre uyarısı ve otomatik rapor — sahada QR ile aktarılan vakayla internetsiz inceleme ve fotoğraflı delil toplama.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#iletisim">İletişime Geç</a>
-      <a class="btn btn-outline" href="#masaustu">Nasıl Çalışır</a>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1>Masaüstünde yönet, QR ile aktar, sahada tamamla</h1>
+        <p class="lead">Tüketici Hakem Heyeti bilirkişileri için dosya takibi, süre uyarısı ve otomatik rapor — sahada QR ile aktarılan vakayla internetsiz inceleme ve fotoğraflı delil toplama.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:fatihcakmak@gmail.com?subject=BilDesk%20Demo%20Talebi">Demo Talep Et</a>
+          <a class="btn btn-outline" href="#masaustu">Nasıl Çalışır</a>
+        </div>
+        <div class="stat-strip">
+          <div class="stat"><b>+15 iş günü</b>otomatik süre takibi</div>
+          <div class="stat"><b>3 format</b>PDF / Word / Excel rapor</div>
+          <div class="stat"><b>%100 offline</b>sahada internetsiz çalışma</div>
+          <div class="stat"><b>AES şifreli</b>otomatik yedekleme</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="desktop-shot"><img src="assets/istatistikler.png" alt="BilDesk masaüstü ekranı"></div>
+        <div class="phone-overlay-wrap">
+          <div class="qr-badge"><img src="assets/qr-ornek.png" alt="QR ile aktarım"></div>
+          <div class="phone-overlay"><img src="assets/saha-vaka-bilgisi.jpg" alt="BilDesk Saha ekranı"></div>
+        </div>
+      </div>
     </div>
   </section>
+
+  <p class="guven-serit"><b>Neden BilDesk?</b> Bir Tüketici Hakem Heyeti bilirkişisi tarafından, kendi dosyalarında kullanılarak geliştirildi.</p>
 
   <!-- ═══════ MASAÜSTÜ ═══════ -->
   <section id="masaustu">
     <div class="section-head reveal">
-      <div class="eyebrow">Masaüstünde</div>
+      <div class="eyebrow">Adım 1 · Masaüstünde</div>
       <h2>BilDesk</h2>
-      <p>Dosya kaydı, süre takibi ve raporlama işini tek ekrana toplayan Windows uygulaması.</p>
+      <p>Dosya elinize ulaştığı andan itibaren süre işlemeye başlar — kayıt, takip ve rapor tek ekranda.</p>
     </div>
     <div class="urun-blok reveal">
       <div>
@@ -241,6 +287,7 @@ footer .links a{margin:0 8px}
       </div>
       <div class="qr-steps">
         <div class="qr-step">
+          <div class="qr-code-box"><img src="assets/kayit-formu.png" alt="Dosya seçimi" style="width:90px;display:block"></div>
           <div class="lbl">1 · Masaüstünde dosyayı seçin</div>
         </div>
         <div class="qr-arrow">→</div>
@@ -250,6 +297,7 @@ footer .links a{margin:0 8px}
         </div>
         <div class="qr-arrow">→</div>
         <div class="qr-step">
+          <div class="qr-code-box"><img src="assets/saha-adim.jpg" alt="Sahada inceleme" style="width:90px;display:block;aspect-ratio:945/2048;object-fit:cover;object-position:top"></div>
           <div class="lbl">3 · Sahada internetsiz devam edin</div>
         </div>
       </div>
@@ -259,9 +307,9 @@ footer .links a{margin:0 8px}
   <!-- ═══════ SAHA ═══════ -->
   <section id="saha">
     <div class="section-head reveal">
-      <div class="eyebrow">Sahada</div>
+      <div class="eyebrow">Adım 2 · Sahada</div>
       <h2>BilDesk Saha</h2>
-      <p>QR ile aktarılan vaka bilgisiyle adım adım inceleme ve fotoğraflı delil toplama.</p>
+      <p>QR ile aktarılan vaka bilgisiyle, internet olmadan adım adım inceleme ve fotoğraflı delil toplama.</p>
     </div>
     <div class="phone-row">
 
